@@ -11,7 +11,7 @@ APPLY Counter(value) {
 
 AP = SCAN(AcquisitionsPrice);
 NUM = [FROM AP EMIT COUNT(price)];
-SAP = [FROM D EMIT * ORDER BY price];
+SAP = [FROM AP EMIT * ORDER BY price];
 Result = [FROM SAP EMIT Counter(price)/*NUM AS percentile];
 
 STORE (Result, AcquisitionsCDF);
