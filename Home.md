@@ -1,3 +1,3 @@
-Welcome to the datalogcompiler wiki!
+Welcome to the Raco wiki!
 
 [[Example programs]]
