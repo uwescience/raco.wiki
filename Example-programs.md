@@ -3,28 +3,32 @@
 Does not work at the moment, because we cannot sort. 
 
 ```python
-APPLY Counter(value) {
+apply Counter(value) {
       [0 AS c];
       [c + 1 AS c];
       c;
 };
 
-AP = SCAN(AcquisitionsPrice);
-NUM = [FROM AP EMIT COUNT(price)];
-SAP = [FROM AP EMIT * ORDER BY price];
-Result = [FROM SAP EMIT Counter(price)/*NUM AS percentile];
+AP = scan(AcquisitionsPrice);
+NUM = [from AP emit count(price)];
+SAP = [from AP order by price emit *]; -- order by does not yet work
+Result = [from SAP emit Counter(price)/*NUM AS percentile];
 
-STORE (Result, AcquisitionsCDF);
+store (Result, AcquisitionsCDF);
 ```
 
 # Join acquisitions with investments
 
 ```python
-Acq = SCAN(Acquisitions);
-Inv = SCAN(Investments);
+Acq = scan(Acquisitions);
+Inv = scan(Investments);
 
-Funding = [FROM Inv EMIT company_permalink , SUM(raised_amount_usd) AS sum_raised_amount_usd];
-Joined = [FROM Acq, Funding WHERE price_amount > 0 AND Funding.company_permalink == Acq.company_permalink EMIT price_amount, price_currency_code, sum_raised_amount_usd];
+Funding = [from Inv
+           emit company_permalink
+              , sum(raised_amount_usd) as sum_raised_amount_usd];
+Joined = [from Acq, Funding
+          where price_amount > 0 and Funding.company_permalink == Acq.company_permalink
+           emit price_amount, price_currency_code, sum_raised_amount_usd];
 
-STORE (Joined, AcquisitionsProfit);
+store (Joined, AcquisitionsProfit);
 ```
