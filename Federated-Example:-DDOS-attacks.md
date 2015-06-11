@@ -15,7 +15,7 @@ flowcount = select dst, count(src) as number_of_flows
 
 -- a DDOS attack is a large number of flows
 -- to one destination in a short time
-DDOS = select dst 
+DDOS = select flow.dst 
          from flowcount where number_of_flows > 100k
 
 -- A bot is any IP participating in an attack
