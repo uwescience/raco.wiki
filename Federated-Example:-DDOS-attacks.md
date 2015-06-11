@@ -26,9 +26,8 @@ bot = select src
 -- Run this on GEMS
 --=================
 
--- a controller is anyone connected to a bot
-controllers = select src 
-                from flow, bot where flow.dst = bot.src
+-- a controller is a bot
+controllers = select src from bot 
 
 -- ...or anyone connected to another controller (excuse the recursion...)
 controllers = select src 
